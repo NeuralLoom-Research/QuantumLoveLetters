@@ -1,0 +1,30 @@
+/* ---- one line along the bottom: where you are, and where else ---- */
+.rooms { position: fixed; inset: auto 0 0; z-index: 40; display: flex; justify-content: center; align-items: center; gap: clamp(1.4rem, 3vw, 3rem); padding: 3.6rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom)); pointer-events: none; font-size: 0.9375rem; line-height: 1.4; }
+.rooms > * { pointer-events: auto; position: relative; }
+/* text goes under it the way things go into the dark: first soft, then gone */
+.rooms::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--color-void-0) 34%, rgb(5 4 5 / 0.72) 62%, transparent); }
+.rooms::after { content: ""; position: absolute; inset: 0 0 38%; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent); mask-image: linear-gradient(0deg, #000 30%, transparent); z-index: -1; }
+.rooms ol { display: flex; gap: clamp(1.15rem, 2.5vw, 2.4rem); }
+.rooms a, .switch { display: block; padding: 0.5rem 0; color: var(--color-murmur); transition: color 0.8s ease; }
+.rooms li { position: relative; }
+.rooms a[data-here] { color: var(--color-spoken); }
+/* a grain of light under the room you are in */
+.rooms a::after { content: ""; position: absolute; left: 50%; bottom: 0.05rem; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: var(--color-candle); box-shadow: 0 0 9px 1px rgb(242 200 156 / 0.55); opacity: 0; scale: 0.3; transition: opacity 0.9s ease, scale 0.9s var(--ease); }
+.rooms a[data-here]::after { opacity: 1; scale: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .rooms a:hover, .switch:hover { color: var(--color-candle); }
+}
+/* a running specimen has the whole screen; its label knows the way back */
+.rooms[data-bare] { display: none; }
+
+.skip { position: fixed; left: var(--gutter); top: -4rem; z-index: 60; padding: 0.4rem 1rem; background: var(--color-void-2); color: var(--color-spoken); transition: top 0.2s ease; }
+.skip:focus { top: 1rem; }
+
+@media (max-width: 720px) {
+  .rooms { gap: 1.15rem; padding-inline: 1.2rem; padding-bottom: calc(0.7rem + env(safe-area-inset-bottom)); }
+  .rooms ol { gap: 1rem; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .rooms ol::-webkit-scrollbar { display: none; }
+  .rooms a, .switch { white-space: nowrap; padding-block: 0.75rem; }
+  .rooms a::after { bottom: 0.3rem; }
+  html.lang-en .rooms ol { -webkit-mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.4rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.4rem), transparent); padding-inline: 1rem; }
+}

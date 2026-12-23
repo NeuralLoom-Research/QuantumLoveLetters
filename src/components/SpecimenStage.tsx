@@ -5,7 +5,7 @@
 // the server page renders <SpecimenStage slug={...} />. Each specimen is a
 // self-contained 100vh/vw island — we let it fill the stage untouched.
 import dynamic from "next/dynamic";
-import type { ComponentType } from "react";
+import type { ComponentType, CSSProperties } from "react";
 
 // A quiet placeholder while the island's chunk loads — a single breathing point
 // of light in the void, in keeping with the garden's restraint.
@@ -44,6 +44,15 @@ const STAGES: Record<string, ComponentType> = {
   }),
 };
 
+/** The font list each work asks for in its own source, repeated here so that ours
+    can be added after it (see styles/specimens.css). */
+const ASKED: Record<string, string> = {
+  "silicon-based-romance": "Monaco, Consolas, monospace",
+  "omega-rose-entropy-chorus": 'Monaco, Consolas, "Courier New", monospace',
+  "qentropy-verse": '"JetBrains Mono", Monaco, Consolas, monospace',
+  "quantum-silicon-romance": '"JetBrains Mono", Monaco, Consolas, monospace',
+};
+
 export default function SpecimenStage({ slug }: { slug: string }) {
   const Stage = STAGES[slug];
   if (!Stage) {
@@ -56,5 +65,9 @@ export default function SpecimenStage({ slug }: { slug: string }) {
       </div>
     );
   }
-  return <Stage />;
+  return (
+    <div className="specimen" style={{ "--asked": ASKED[slug] } as CSSProperties}>
+      <Stage />
+    </div>
+  );
 }

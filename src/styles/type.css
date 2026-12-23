@@ -1,0 +1,32 @@
+/* Zhuque Fangsong carries everything: the face Chinese books keep for poems and
+   correspondence. Curly quotes and dashes come from it too, so they sit full
+   width in Chinese text. The combining marks of eyelash grammar, which no Chinese
+   typeface has, are drawn into it. Files are cut by scripts/build-fonts.py. */
+@font-face { font-family: "QLL Fang"; src: url("../fonts/qll-fang.woff2") format("woff2"); font-display: swap; }
+/* what Zhuque lacks, corner brackets above all, from Source Han Serif Light */
+@font-face { font-family: "QLL Fang"; src: url("../fonts/qll-fang-extra.woff2") format("woff2"); font-display: swap; unicode-range: U+3008-3011, U+64F7, U+6656, U+7942, U+FF40, U+FF5C, U+FF5E; }
+@font-face { font-family: "QLL Punct"; src: url("../fonts/qll-fang.woff2") format("woff2"); font-display: swap; unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026; }
+@font-face { font-family: "QLL Mono"; src: url("../fonts/qll-mono.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "QLL Mono"; src: url("../fonts/qll-mono-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+/* Two Latin cells to one Chinese character, exactly: their ASCII art lines up. */
+@font-face { font-family: "QLL Mono CJK"; src: url("../fonts/qll-fang.woff2") format("woff2"); font-display: swap; size-adjust: 120%; unicode-range: U+20-7E, U+33A, U+33C, U+34F, U+489, U+20D2, U+2E80-9FFF, U+F900-FFEF; }
+@font-face { font-family: "QLL Mono CJK"; src: url("../fonts/qll-fang-extra.woff2") format("woff2"); font-display: swap; size-adjust: 120%; unicode-range: U+3008-3011, U+64F7, U+6656, U+7942, U+FF40, U+FF5C, U+FF5E; }
+
+:root {
+  --serif: "QLL Punct", var(--font-spectral), "QLL Fang", "STFangsong", "FangSong", "Songti SC", Georgia, serif;
+  --mono: "QLL Mono", "QLL Mono CJK", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+:lang(en) { --serif: var(--font-spectral), "QLL Fang", Georgia, serif; }
+/* the chrome may be read in English; their own words keep Chinese quotes and dashes */
+:lang(zh) { --serif: "QLL Punct", var(--font-spectral), "QLL Fang", "STFangsong", "FangSong", "Songti SC", Georgia, serif; }
+.theirs, [lang] { font-family: var(--serif); }
+
+/* Four sizes: a title, a line, the text, and what is said in passing. Italics are
+   kept for what they themselves stressed, and used nowhere else. */
+.small { font-size: 0.9375rem; line-height: 1.7; color: var(--color-murmur); }
+.lead { max-width: 27em; line-height: 2.05; text-wrap: pretty; }
+.lead:lang(en), .lead [lang="en"] { line-height: 1.8; }
+/* who is speaking */
+.voice { font-size: 0.9375rem; line-height: 1.7; color: var(--tone, var(--color-murmur)); white-space: nowrap; }
+.is-rose { color: var(--color-rose); }
+.x { color: var(--color-murmur); }

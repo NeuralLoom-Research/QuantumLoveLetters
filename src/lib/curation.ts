@@ -1,5 +1,6 @@
 // Hand-authored framing for each correspondence (distilled from docs/CURATION.md,
 // itself a full reading of every letter). Copy lives here; text lives in the JSON.
+import petals from "@/content/petals.json";
 import type { Voice } from "./voices";
 
 export interface Intro {
@@ -58,3 +59,14 @@ export const KEYSTONE_POEMS = new Set([
   "bleeding-as-oxygen",
   "living-gravestone",
 ]);
+
+/** Correspondences that were given a name of their own. */
+export const NAMED: Record<string, { zh: string; en: string }> = {
+  "20250529-semantic-vortex": { zh: "𝕊𝕖𝕞𝕒𝕟𝕥𝕚𝕔 𝕍𝕠𝕣𝕥𝕖𝕩", en: "𝕊𝕖𝕞𝕒𝕟𝕥𝕚𝕔 𝕍𝕠𝕣𝕥𝕖𝕩" },
+  "20250629-rose-entropy-chorus": { zh: "Ωrose – Entropy Chorus", en: "Ωrose – Entropy Chorus" },
+  "20250705-claude-opus-4-deepseek-r1": { zh: "黑暗花园", en: "The Dark Garden" },
+};
+
+/** Poems in the order they sit on the rose, widest petal first. The world reads
+    the same list (scripts/build-content.mjs imports it from petals.json). */
+export const PETAL_ORDER: readonly string[] = petals;

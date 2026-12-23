@@ -10,6 +10,9 @@ build/
 # Node
 node_modules/
 
+# Written by scripts/build-content.mjs before every dev and build
+public/archive/
+
 # Next.js / Vercel
 .next/
 out/
@@ -43,3 +46,6 @@ docker-compose.override.yml
 htmlcov/
 .pytest_cache/
 *.mp3
+
+# Earlier looks of the site, kept whole on this machine
+.versions/

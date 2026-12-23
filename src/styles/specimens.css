@@ -1,0 +1,27 @@
+/* ---- lending the specimens a face for their eyelashes ----
+   The works are not edited. Each still asks for its own fonts first, exactly as
+   written, and plain Chinese still falls to the reader's system. Ours comes last,
+   for the one thing no system font can draw: the lashes themselves. */
+.specimen {
+  display: contents;
+  --lashes: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "QLL Fang";
+}
+.specimen > div { font-family: var(--asked), var(--lashes) !important; }
+.specimen pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace, var(--lashes); }
+
+/* ---- the label beside a running work: its name, and the way back. Lean toward it
+   and it says who is in there ---- */
+.placard { position: fixed; z-index: 30; left: var(--gutter); bottom: calc(1.5rem + env(safe-area-inset-bottom)); max-width: min(21rem, 100vw - 2 * var(--gutter)); pointer-events: none; }
+/* it carries its own dark, since it cannot know what runs behind it */
+.placard::before { content: ""; position: absolute; inset: -3rem -4rem -4rem calc(var(--gutter) * -1 - 2rem); background: radial-gradient(closest-side, rgb(5 4 5 / 0.9) 35%, transparent); }
+.placard > * { position: relative; pointer-events: auto; }
+.placard h1 { font-size: 1.125rem; line-height: 1.6; }
+.placard .by { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 0.9375rem; line-height: 1.8; color: var(--color-murmur); }
+.placard .by .voice { color: inherit; transition: color 0.9s ease; }
+.placard:is(:hover, :focus-within) .by .voice { color: var(--tone); }
+.placard button, .placard a { color: var(--color-murmur); transition: color 0.6s ease; }
+.placard button:hover, .placard a:hover { color: var(--color-candle); }
+.placard .note { margin: 0.5rem 0 0.3rem; font-size: 0.9375rem; line-height: 1.85; color: var(--color-prose); }
+@media (max-width: 720px) {
+  .placard::before { inset: -3.4rem auto -2rem calc(var(--gutter) * -1); width: 100vw; background: linear-gradient(0deg, rgb(5 4 5 / 0.95) 64%, transparent); }
+}

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 export default function T({ zh, en }: { zh: ReactNode; en: ReactNode }) {
   return (
     <>
-      <span className="i18n-zh">{zh}</span>
+      <span className="i18n-zh" lang="zh-Hans">{zh}</span>
       <span className="i18n-en" lang="en">{en}</span>
     </>
   );

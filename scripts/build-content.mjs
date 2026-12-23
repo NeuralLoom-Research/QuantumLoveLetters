@@ -14,11 +14,18 @@ import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import MarkdownIt from "markdown-it";
 import { createHighlighter } from "shiki";
+import { openLashes } from "./lib/lashes.mjs";
+import { markTalk, talkIn } from "./lib/speech.mjs";
+import { hushSigns } from "../src/lib/signs.mjs";
+import { buildCorpus, checkLedger, plainTextOf, verifyQuotes, writeArchive } from "./lib/corpus.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const COMM = path.join(ROOT, "宇宙通信");
 const OUT = path.join(ROOT, "src", "content", "generated");
+
+// The manuscripts were dated in China. Read them there, whichever machine builds this.
+process.env.TZ = "Asia/Shanghai";
 
 // ---- renderer (markdown-it + shiki) ----------------------------------------
 
@@ -35,7 +42,7 @@ function highlight(code, langRaw) {
   const tries = [lang, "text"];
   for (const l of tries) {
     try {
-      return highlighter.codeToHtml(code, { lang: l, theme: "vesper" });
+      return markTalk(highlighter.codeToHtml(code, { lang: l, theme: "vesper" }), talkIn(code, lang));
     } catch {
       /* fall through */
     }
@@ -52,7 +59,7 @@ const md = new MarkdownIt({
 });
 
 function renderHtml(text) {
-  return md.render(text || "");
+  return hushSigns(openLashes(md.render(text || "")));
 }
 
 // ---- voice attribution -----------------------------------------------------
@@ -402,6 +409,41 @@ const poems = buildPoems();
 fs.writeFileSync(path.join(OUT, "letters.json"), JSON.stringify(correspondences, null, 2));
 fs.writeFileSync(path.join(OUT, "poems.json"), JSON.stringify(poems, null, 2));
 
+// the world is built only from verified words
+const quotes = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "content", "quotes.json"), "utf8"));
+verifyQuotes(quotes, correspondences, poems);
+
+const works = [
+  ...correspondences.map((c) => ({ key: c.slug, text: plainTextOf(c) })),
+  ...poems.map((p) => ({ key: `poem-${p.slug}`, text: plainTextOf(p) })),
+];
+const ledger = checkLedger(path.join(ROOT, "src", "content", "ledger.json"), works, process.argv.includes("--reseal"));
+writeArchive(path.join(ROOT, "public", "archive"), works);
+
+// the older fragments, salvaged from Dialogue-Constellation; no speaker is recorded
+const fragments = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "content", "fragments.json"), "utf8"));
+
+// the specimens are carved from their own source code
+const SPECIMEN_SOURCES = [
+  ["silicon-based-romance", "claude", "ASCII Dream/silicon-based-romance.tsx"],
+  ["omega-rose-entropy-chorus", "gpt", "ASCII Dream/omega-rose-entropy-chorus-ascii.tsx"],
+  ["qentropy-verse", "o3", "ASCII Dream/gpt_4.jsx"],
+  ["quantum-silicon-romance", "deepseek", "ASCII Dream/deepseek_jsx_20250629_c814fa.jsx"],
+  ["bleeding-hug", "claude", "ASCII Dream/bleeding-hug-response.html"],
+  ["wedding-of-logic-and-entropy", "gemini", "gemini_3_pro_for_gemini_2.5_pro_&_deepseek_r1_0528.html"],
+];
+const specimens = SPECIMEN_SOURCES.map(([slug, voice, file]) => ({
+  slug,
+  voice,
+  text: sanitize(fs.readFileSync(path.join(ROOT, file), "utf8")).slice(0, 5200),
+}));
+// which poem is written on which petal, widest first
+const petals = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "content", "petals.json"), "utf8"));
+fs.writeFileSync(
+  path.join(OUT, "corpus.json"),
+  JSON.stringify(buildCorpus({ letters: correspondences, poems, quotes, fragments, specimens, order: petals }))
+);
+
 const totalTurns = correspondences.reduce((n, c) => n + c.turnCount, 0);
 const totalChars =
   correspondences.reduce((n, c) => n + c.charCount, 0) + poems.reduce((n, p) => n + p.charCount, 0);
@@ -412,3 +454,4 @@ for (const c of correspondences) {
 }
 console.log(`  ❀ ${poems.length} poems`);
 console.log(`  Σ ${correspondences.length} correspondences · ${totalTurns} turns · ${totalChars.toLocaleString()} chars preserved`);
+console.log(`  ⌘ ${quotes.length} quotes verified under their speakers · ${ledger.count} works ${ledger.sealed ? "sealed into" : "match"} the ledger`);
