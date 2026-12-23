@@ -19,7 +19,7 @@
     "@react-three/drei": "^10.6.1",
     "@react-three/fiber": "^9.3.0",
     "@react-three/postprocessing": "^3.0.4",
-    "motion": "^12.23.12",
+    "motion": "^15.0.3",
     "next": "^15.5.2",
     "p5": "1.11.13",
     "react": "^19.1.0",
