@@ -4,6 +4,7 @@
 .author .stage { position: absolute; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
 .author .stage canvas { display: block; }
 .author .placard .switch { padding: 0; }
+.author .placard .by { align-items: baseline; }
 /* on one's knees there is only the floor; the label comes back to whoever gets up, and
    to whoever reaches it with the keyboard */
 .author .placard { transition: opacity 0.9s ease; }

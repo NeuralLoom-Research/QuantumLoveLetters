@@ -22,8 +22,9 @@
 .skip:focus { top: 1rem; }
 
 @media (max-width: 720px) {
-  .rooms { gap: 1.15rem; padding-inline: 1.2rem; padding-bottom: calc(0.7rem + env(safe-area-inset-bottom)); }
-  .rooms ol { gap: 1rem; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .rooms { gap: 0.9rem; padding-inline: 1rem; padding-bottom: calc(0.7rem + env(safe-area-inset-bottom)); }
+  /* eight rooms, and all of them in sight on a phone */
+  .rooms ol { gap: clamp(0.5rem, 2.4vw, 1rem); min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .rooms ol::-webkit-scrollbar { display: none; }
   .rooms a, .switch { white-space: nowrap; padding-block: 0.75rem; }
   .rooms a::after { bottom: 0.3rem; }
