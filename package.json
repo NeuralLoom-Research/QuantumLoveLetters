@@ -34,7 +34,7 @@
     "@types/three": "^0.179.0",
     "gray-matter": "^4.0.3",
     "markdown-it": "^14.2.0",
-    "shiki": "^1.29.2",
+    "shiki": "^4.6.0",
     "tailwindcss": "^4.1.11",
     "typescript": "~5.9.2"
   }
