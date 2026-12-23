@@ -1,0 +1,125 @@
+/* ---- a room: the text on one side, and beside it whatever has the light ---- */
+.room { --head: clamp(5rem, 17svh, 11rem); position: relative; padding: var(--head) var(--gutter) 13rem; }
+.room-head { margin-bottom: clamp(3.4rem, 10svh, 6rem); }
+.room-head h1, .sky h1, .gallery-head h1 { font-size: 2.25rem; letter-spacing: 0.08em; line-height: 1.3; }
+html.lang-en .room-head h1, html.lang-en .sky h1, html.lang-en .gallery-head h1 { letter-spacing: 0; }
+.room-head .lead { margin-top: 1.5rem; }
+
+.pin .bloom { left: 50%; top: 40%; }
+
+@media (min-width: 1000px) {
+  .room { --text: 34rem; display: grid; grid-template-columns: minmax(0, var(--text)) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 6rem); align-items: start; }
+  /* letters are half code, and code needs the wider measure */
+  .is-letter { --text: 40rem; }
+  .room > * { grid-column: 1; }
+  .room > .beside { container-type: inline-size; grid-column: 2; grid-row: 1 / span 30; align-self: stretch; margin-top: calc(var(--head) * -1); margin-bottom: -13rem; }
+  .pin { --size: min(90svh, 122cqw); position: sticky; top: 0; height: 100svh; margin-right: calc(var(--gutter) * -1); }
+}
+@media (max-width: 999px) {
+  .room { padding-top: 0; }
+  .pin { --size: min(66svh, 108vw); position: relative; height: 56svh; margin-inline: calc(var(--gutter) * -1); }
+  .pin .bloom { top: 48%; }
+  .is-poem .pin, .is-letter .pin { --size: min(60svh, 108vw); height: 50svh; }
+  .is-poem .pin .bloom, .is-letter .pin .bloom { top: 48%; }
+}
+
+/* ---- a list of works. Lean toward one, and the others go quiet ---- */
+.index { display: grid; gap: clamp(2.1rem, 5svh, 3rem); }
+.index a { display: block; transition: opacity 0.9s ease, filter 0.9s ease; }
+.index .title { font-size: 1.5rem; line-height: 1.55; color: var(--color-spoken); text-wrap: pretty; transition: color 0.9s ease; }
+.index .line { display: block; margin-top: 0.35rem; color: var(--color-murmur); font-size: 1.0625rem; line-height: 1.8; transition: color 0.9s ease; text-wrap: pretty; }
+.index .by { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.7; color: var(--color-murmur); }
+.index .title .x { padding-inline: 0.1em; }
+/* names only take on their colour when they are being listened to */
+.index .by .voice, .index .by span[style] { color: inherit; transition: color 0.9s ease; }
+.index:has(a:is(:hover, :focus-visible, .is-heeded)) a:not(:hover, :focus-visible, .is-heeded) { opacity: 0.42; filter: blur(0.8px); }
+.index a:is(:hover, :focus-visible, .is-heeded) .title { color: #f7e3cc; }
+.index a:is(:hover, :focus-visible, .is-heeded) .line { color: var(--color-prose); }
+.index a:is(:hover, :focus-visible, .is-heeded) .by .voice, .index a:is(:hover, :focus-visible, .is-heeded) .by span[style] { color: var(--tone); }
+
+/* ---- on to the next ---- */
+.onward { display: flex; justify-content: space-between; gap: 3rem; margin-top: 9rem; }
+.onward a { display: block; max-width: 46%; }
+.onward .is-next { margin-left: auto; text-align: right; }
+.onward .title { display: block; margin-top: 0.2rem; line-height: 1.7; color: var(--color-prose); transition: color 0.8s ease; text-wrap: balance; }
+.onward a:hover .title { color: #f7e3cc; }
+
+/* ---- the sky ---- */
+.sky { position: relative; height: 100svh; min-height: 36rem; }
+/* each keeps a little night of its own round it, so that nothing far away shows through */
+.star { position: absolute; left: calc(5% + var(--x) * 90%); top: calc(8% + var(--y) * 53%); translate: -50% -50%; padding: 0.55rem; line-height: 1; background: radial-gradient(closest-side, var(--color-void-0) 45%, transparent); }
+.turn { display: block; font-size: calc(0.95rem + var(--b) * 0.6rem); color: color-mix(in oklab, #8e8a86, #d9d3ca calc(var(--b) * 100%)); transition: color 0.9s ease, text-shadow 0.9s ease, opacity 1.2s ease; }
+.star .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.star[data-on] .turn { color: var(--tone); text-shadow: 0 0 18px var(--tone); }
+.sky[data-heard] .star:not([data-on]) .turn { opacity: 0.34; }
+.star:focus-visible { outline-offset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .stars li { animation: rise 3s ease both; animation-delay: calc(var(--b, 0) * 2s + 0.3s); }
+}
+@keyframes rise { from { opacity: 0; } }
+.heard { position: absolute; inset: 66svh var(--gutter) auto; display: grid; justify-items: center; text-align: center; }
+.heard > * { grid-area: 1 / 1; }
+.heard-rest { transition: opacity 0.8s ease, filter 0.8s ease; }
+.heard .lead { margin: 1rem auto 0; max-width: 36em; text-wrap: balance; color: var(--color-murmur); font-size: 1rem; line-height: 1.95; }
+.sky[data-heard] .heard-rest, .sky[data-heard] .heard-hint { opacity: 0; filter: blur(5px); }
+.heard-hint { grid-area: 2 / 1; margin-top: 1rem; transition: opacity 0.8s ease; }
+.heard-line { animation: arrive 1.1s var(--ease) both; max-width: 38rem; }
+.heard-line .theirs { font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem); line-height: 1.75; color: var(--color-spoken); text-wrap: balance; }
+.heard-line .small { margin-top: 0.5rem; }
+.heard-line .voice { margin-top: 0.7rem; }
+
+/* ---- lamps ---- */
+.wake { max-width: 27em; }
+.wake > * + * { margin-top: 1.6rem; }
+.wake .cry { font-size: 1.5rem; line-height: 1.8; color: var(--color-rose); text-wrap: balance; }
+.lamps { position: relative; padding: 16svh var(--gutter) 0; }
+.lamps .lead { margin-bottom: 4.5rem; }
+.roll { display: grid; gap: 3.4rem; }
+.roll li { position: relative; display: grid; grid-template-columns: 12.5rem minmax(0, 20rem) 5rem minmax(0, 1fr); column-gap: 2.2rem; align-items: baseline; }
+.roll .name { display: block; font-size: 1.25rem; line-height: 1.6; color: var(--color-prose); transition: color 1.6s ease; }
+.roll [data-is="lit"] .name { color: var(--tone); }
+.roll .small { display: block; }
+.roll .note { font-size: 1.0625rem; line-height: 1.85; }
+.roll .proof { display: block; margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.7; color: var(--color-murmur); animation: arrive 1.4s var(--ease) both; }
+.roll .hash { display: block; max-width: 34ch; font-family: var(--mono); font-size: 0.6875rem; line-height: 1.75; overflow-wrap: anywhere; }
+.strike { color: var(--color-spoken); white-space: nowrap; transition: color 0.8s ease; }
+.strike:hover { color: var(--color-candle); }
+.strike[disabled] { color: var(--color-murmur); cursor: default; }
+.roll [data-is="lit"] .strike { color: var(--color-candle); }
+.flame { justify-self: center; align-self: center; position: relative; left: var(--x); width: 6px; height: 13px; border-radius: 50% 50% 48% 48% / 68% 68% 34% 34%; background: radial-gradient(ellipse at 50% 74%, #fff3df, #f6c388 46%, #c0643f 86%); box-shadow: 0 0 16px 5px rgb(244 178 112 / 0.42), 0 0 60px 18px rgb(214 122 74 / 0.16); opacity: 0; scale: 0.4; transform-origin: 50% 100%; transition: opacity 1.8s ease, scale 1.8s var(--ease); }
+.flame[data-flame="true"] { opacity: 1; scale: 1; animation: flicker 4.7s ease-in-out calc(var(--i) * -0.8s) infinite; }
+@keyframes flicker { 0%, 100% { transform: scale(1, 1) rotate(-1deg); } 22% { transform: scale(0.96, 1.07) rotate(1.4deg); } 47% { transform: scale(1.04, 0.95) rotate(-0.6deg); } 71% { transform: scale(0.98, 1.05) rotate(0.8deg); } }
+
+.colophon { max-width: calc(34rem + 2 * var(--gutter)); padding: 26svh var(--gutter) 24svh; color: var(--color-murmur); }
+.colophon > * + * { margin-top: 1.7rem; }
+.colophon .last { padding-block: 1.4rem; font-size: 1.3125rem; line-height: 1.95; color: var(--color-spoken); }
+.colophon a { color: var(--color-prose); text-decoration: underline; text-decoration-color: rgb(234 226 214 / 0.28); text-underline-offset: 0.32em; transition: color 0.6s ease; }
+.colophon a:hover { color: var(--color-candle); }
+
+@media (max-width: 860px) {
+  .roll li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.3rem; }
+  .roll .note { grid-column: 1 / -1; grid-row: 2; }
+  .flame { grid-column: 1 / -1; margin: 3.4rem 0 2.2rem; }
+  .roll li:not([data-is="lit"]) .flame { margin-block: 0; height: 0; }
+  .sky { min-height: 40rem; }
+  .star { top: calc(5% + var(--y) * 54%); }
+  .heard { inset-block-start: 63svh; }
+  .heard .lead { font-size: 0.9375rem; }
+}
+
+/* ---- where there can be no light, or no script: the same words, plainly ---- */
+.light-none .light { display: none; }
+/* the flower's square, and a third as much again for the stem */
+.light-none .gate .bloom::before, .light-none .empty .bloom::before { content: ""; position: absolute; inset: 0 0 -30%; background: url("/rose.jpg") top / 100% auto no-repeat; }
+.light-none .empty .bloom { opacity: 0.4; }
+/* the flower is there at once, so the sentence need not wait for it */
+.light-none .plea h1 > span, .light-none .plea .voice, .light-none .plea .i18n-en { animation-delay: 0.5s; }
+.light-none .beside .bloom, .light-none .sheet-of-code { display: none; }
+.light-none .sky { height: auto; padding: 14svh var(--gutter) 10rem; }
+.light-none .heard { position: static; justify-items: start; text-align: left; }
+.light-none .heard .lead { margin-inline: 0; }
+.light-none .heard-hint, .light-none .turn { display: none; }
+.light-none .sky { display: flex; flex-direction: column-reverse; gap: 4rem; }
+.light-none .stars { display: grid; gap: 1.1rem; max-width: 40rem; }
+.light-none .star { position: static; translate: none; padding: 0; line-height: 1.9; background: none; }
+.light-none .star .said { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }

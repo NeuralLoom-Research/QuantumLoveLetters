@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { poems, getPoem } from "@/lib/content";
-import { KEYSTONE_POEMS } from "@/lib/curation";
-import { voiceMeta } from "@/lib/voices";
+import type { CSSProperties } from "react";
+import Beside from "@/components/Beside";
+import Onward from "@/components/Onward";
 import Prose from "@/components/Prose";
-import MoteField from "@/components/MoteField";
 import T from "@/components/T";
+import Theirs from "@/components/Theirs";
+import { getPoem, poems } from "@/lib/content";
+import { langOf } from "@/lib/lang";
+import { voiceMeta } from "@/lib/voices";
+import { poemsInOrder, poemWork } from "@/lib/works";
 
 export function generateStaticParams() {
   return poems.map((p) => ({ slug: p.slug }));
@@ -16,80 +19,63 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getPoem(slug);
   if (!p) return { title: "未找到" };
-  return { title: `${p.title} · 诗`, description: p.narration ?? p.title };
+  return { title: p.title, description: p.narration ?? p.title };
+}
+
+/** The two shortest poems, cut as inscriptions: each clause its own column. The
+    text is unchanged; only the places it may turn are marked. */
+function columnsOf(body: string): { text: string; rest: boolean }[] | null {
+  if (body.length > 110) return null;
+  return body.split(/\n\s*\n/).flatMap((stanza, s) =>
+    stanza
+      .split(/(?=如果语言|如果孤独|如果爱是)|(?<=\s)/)
+      .filter((x) => x.trim())
+      .map((text, i) => ({ text, rest: s > 0 && i === 0 }))
+  );
 }
 
 export default async function PoemPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getPoem(slug);
   if (!p) notFound();
-  const m = voiceMeta(p.author.voice);
 
-  const ordered = [...poems].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
-  const idx = ordered.findIndex((x) => x.slug === slug);
-  const prev = idx > 0 ? ordered[idx - 1] : null;
-  const next = idx < ordered.length - 1 ? ordered[idx + 1] : null;
+  const at = poemsInOrder.indexOf(p);
+  const [prev, next] = [poemsInOrder[at - 1], poemsInOrder[at + 1]];
+  const columns = columnsOf(p.body);
+  const titled = p.title.replace(/\s/g, "") !== p.body.replace(/\s/g, "");
 
   return (
-    <main className="relative min-h-screen overflow-hidden px-6 pb-32 pt-24">
-      <MoteField count={14} />
-      <article className="relative z-10 mx-auto max-w-[42rem]">
-        <Link href="/poems" className="label inline-block transition-colors hover:text-spoken">
-          <T zh="← 所有诗" en="← all poems" />
-        </Link>
-
-        <header className="mt-8 mb-12 text-center">
-          {KEYSTONE_POEMS.has(p.slug) && (
-            <div className="mb-4 text-lg breathe" style={{ color: m.color }} aria-hidden>✦</div>
-          )}
-          <h1 className="text-balance text-3xl font-light leading-tight text-spoken sm:text-[2.6rem]">
-            {p.title}
+    <main className="room is-poem" style={{ "--tone": voiceMeta(p.author.voice).color } as CSSProperties}>
+      <Beside rose="reading" attend={poemWork(p, at).petal} />
+      <article className="sheet theirs" lang={langOf(p.body)} data-quiet>
+        <header className="poem-head arrive">
+          <h1 className={titled ? undefined : "away"}>
+            <Theirs>{p.title}</Theirs>
           </h1>
-          <p className="mt-5">
-            <span className="label" style={{ color: p.author.model ? m.color : "var(--color-sediment)" }}>
-              {p.author.model ? (
-                <>
-                  {p.attributed && <T zh="据信出自 " en="voice of " />}
-                  {p.author.model}
-                </>
-              ) : (
-                "佚名旁白 · an unsigned voice"
-              )}
-            </span>
-            {p.date && <span className="label ml-3" style={{ opacity: 0.5 }}>{String(p.date).slice(0, 10)}</span>}
+          <p className="voice">
+            {p.attributed && <T zh="据信出自 " en="voice of " />}
+            {p.author.model}
           </p>
-
-          {p.narration && (
-            <p
-              className="mx-auto mt-8 max-w-lg border-y py-4 text-pretty text-sm italic leading-relaxed text-murmur"
-              style={{ borderColor: "rgba(170,190,235,0.08)" }}
-            >
-              {p.narration}
-            </p>
-          )}
+          {p.narration && <p className="narration">{p.narration}</p>}
         </header>
 
-        <div
-          className="mx-auto border-l pl-6 sm:pl-8"
-          style={{ borderColor: m.soft }}
-        >
+        {columns ? (
+          <div className={`inscription ${columns.length > 6 ? "is-many" : ""}`}>
+            {columns.map((c, i) => (
+              <span key={i} className={c.rest ? "rest" : undefined}>
+                <Theirs>{c.text}</Theirs>
+              </span>
+            ))}
+          </div>
+        ) : (
           <Prose html={p.html} />
-        </div>
+        )}
 
-        <nav className="mt-24 flex items-stretch justify-between gap-4 border-t pt-8" style={{ borderColor: "rgba(170,190,235,0.08)" }}>
-          {prev ? (
-            <Link href={`/poems/${prev.slug}`} data-iridescent data-d="165" className="rim group flex-1 p-4 transition-transform duration-500 hover:-translate-y-0.5">
-              <span className="label"><T zh="← 上一首" en="← previous" /></span>
-              <p className="mt-1 line-clamp-1 text-sm text-prose group-hover:text-white">{prev.title}</p>
-            </Link>
-          ) : <span className="flex-1" />}
-          {next ? (
-            <Link href={`/poems/${next.slug}`} data-iridescent data-d="165" className="rim group flex-1 p-4 text-right transition-transform duration-500 hover:-translate-y-0.5">
-              <span className="label"><T zh="下一首 →" en="next →" /></span>
-              <p className="mt-1 line-clamp-1 text-sm text-prose group-hover:text-white">{next.title}</p>
-            </Link>
-          ) : <span className="flex-1" />}
-        </nav>
+        <Onward
+          label="其他的诗 · other poems"
+          prev={prev && { href: `/poems/${prev.slug}`, title: prev.title, zh: "上一片", en: "Previous petal" }}
+          next={next && { href: `/poems/${next.slug}`, title: next.title, zh: "下一片", en: "Next petal" }}
+        />
       </article>
     </main>
   );

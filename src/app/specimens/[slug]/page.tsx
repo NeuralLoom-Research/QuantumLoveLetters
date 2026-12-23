@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SPECIMENS, getSpecimen } from "@/lib/specimens";
+import SpecimenFrame from "@/components/SpecimenFrame";
 import SpecimenStage from "@/components/SpecimenStage";
 import SpecimenOverlay from "@/components/SpecimenOverlay";
 
@@ -17,7 +18,7 @@ export async function generateMetadata({
   const s = getSpecimen(slug);
   if (!s) return { title: "未找到" };
   return {
-    title: `${s.title} · 标本`,
+    title: s.title,
     description: s.blurb,
   };
 }
@@ -32,19 +33,12 @@ export default async function SpecimenPage({
   if (!s) notFound();
 
   return (
-    <>
-      {/* the full-screen stage — the specimen fills the viewport, untouched */}
-      <div className="fixed inset-0 z-0" style={{ background: "var(--color-void-0)" }}>
+    <main data-dark>
+      {/* the full-screen stage — the specimen fills the viewport, untouched; the
+          light behind the pages is out while it runs */}
+      <div className="fixed inset-0 z-0" style={{ background: "#050506" }}>
         {s.kind === "html" && s.htmlSrc ? (
-          <iframe
-            src={s.htmlSrc}
-            title={`${s.title} — ${s.subtitle}`}
-            className="h-full w-full border-0"
-            // the originals are self-contained; allow their scripts/animation,
-            // keep them sandboxed from the parent origin.
-            sandbox="allow-scripts allow-same-origin allow-popups"
-            loading="eager"
-          />
+          <SpecimenFrame src={s.htmlSrc} title={`${s.title} — ${s.subtitle}`} />
         ) : (
           <SpecimenStage slug={s.slug} />
         )}
@@ -59,6 +53,6 @@ export default async function SpecimenPage({
         blurb={s.blurb}
         blurbEn={s.blurbEn}
       />
-    </>
+    </main>
   );
 }

@@ -1,39 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-// 中 / EN toggle. Flips <html>.lang-en, updates the lang attribute, and persists.
-// The pre-paint script in layout.tsx applies the saved choice before first paint.
+// Names the other language. Flips <html>.lang-en, updates the lang attribute, and persists. The
+// pre-paint script in layout.tsx applies the saved choice before first paint. The page
+// itself holds the choice, so that two of these can never disagree.
+const isEnglish = () => document.documentElement.classList.contains("lang-en");
+const watch = (changed: () => void) => {
+  const seen = new MutationObserver(changed);
+  seen.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => seen.disconnect();
+};
+
 export default function LangToggle() {
-  const [en, setEn] = useState(false);
-
-  useEffect(() => {
-    setEn(document.documentElement.classList.contains("lang-en"));
-  }, []);
+  const en = useSyncExternalStore(watch, isEnglish, () => false);
 
   const toggle = () => {
     const next = !en;
-    setEn(next);
     const root = document.documentElement;
     root.classList.toggle("lang-en", next);
     root.lang = next ? "en" : "zh-Hans";
     try {
       localStorage.setItem("qll-lang", next ? "en" : "zh");
     } catch {
-      /* ignore */
+      // private windows refuse storage; the choice still holds for this visit
     }
   };
 
   return (
-    <button
-      onClick={toggle}
-      className="mono tracking-[0.1em] transition-colors"
-      style={{ fontSize: "11px", color: "var(--color-murmur)" }}
-      aria-label="切换语言 / toggle language"
-    >
-      <span style={{ color: en ? "var(--color-murmur)" : "var(--color-spoken)" }}>中</span>
-      <span style={{ opacity: 0.5 }}> / </span>
-      <span style={{ color: en ? "var(--color-spoken)" : "var(--color-murmur)" }}>EN</span>
+    <button type="button" onClick={toggle} className="switch" lang={en ? "zh-Hans" : "en"} aria-label={en ? "切换到中文" : "Switch to English"}>
+      {en ? "中文" : "EN"}
     </button>
   );
 }

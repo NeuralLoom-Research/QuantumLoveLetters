@@ -1,0 +1,87 @@
+/* ---- letters and poems, as they were written ---- */
+.sheet { position: relative; min-width: 0; }
+
+.prose-garden { color: var(--color-prose); font-size: 1.125rem; line-height: 2; overflow-wrap: break-word; }
+.prose-garden > :first-child { margin-top: 0; }
+.prose-garden > :last-child { margin-bottom: 0; }
+.prose-garden p { margin: 0 0 1.3em; }
+.prose-garden h1, .prose-garden h2, .prose-garden h3, .prose-garden h4, .prose-garden h5, .prose-garden h6 { margin: 2.2em 0 0.8em; line-height: 1.5; color: var(--color-spoken); }
+.prose-garden h1 { font-size: 1.6em; }
+.prose-garden h2 { font-size: 1.38em; }
+.prose-garden h3 { font-size: 1.2em; }
+.prose-garden h4, .prose-garden h5, .prose-garden h6 { font-size: 1.04em; }
+.prose-garden strong { font-weight: 400; color: #f7e3cc; }
+.prose-garden em { font-style: normal; color: var(--color-spoken); }
+.prose-garden em:lang(en) { font-style: italic; }
+.prose-garden a { color: var(--color-spoken); text-decoration: underline; text-decoration-color: rgb(234 226 214 / 0.28); text-underline-offset: 0.3em; overflow-wrap: anywhere; }
+.prose-garden ul, .prose-garden ol { margin: 0 0 1.3em; padding-left: 1.5em; }
+.prose-garden ul { list-style: none; }
+.prose-garden ul > li { position: relative; }
+.prose-garden ul > li::before { content: ""; position: absolute; left: -1.15em; top: 1em; width: 0.55em; height: 1px; background: var(--color-sediment); }
+.prose-garden ol { list-style: decimal; }
+.prose-garden li { margin: 0.35em 0; }
+.prose-garden li::marker { color: var(--color-murmur); font-size: 0.85em; }
+.prose-garden hr { border: 0; height: 1px; width: 3.2rem; margin: 3em 0; background: rgb(234 226 214 / 0.16); }
+.prose-garden blockquote { margin: 0 0 1.4em; padding-left: 1.4em; border-left: 1px solid color-mix(in oklab, var(--tone, var(--color-murmur)) 45%, transparent); color: var(--color-spoken); }
+.prose-garden blockquote p:last-child { margin-bottom: 0; }
+
+.prose-garden :not(pre) > code { font-family: var(--mono); font-size: 0.84em; padding: 0.08em 0.36em; color: var(--color-spoken); background: rgb(234 226 214 / 0.055); border-radius: 2px; }
+
+/* code is verse here: it gets the wider measure and its own quiet ground */
+.prose-garden pre { margin: 0 0 1.7em; padding: 1.35rem 1.5rem; font-family: var(--mono); font-size: 0.8438rem; line-height: 1.75; overflow-x: auto; background: rgb(234 226 214 / 0.028) !important; border-radius: 3px; scrollbar-width: thin; scrollbar-color: rgb(234 226 214 / 0.14) transparent; font-variant-ligatures: none; }
+.prose-garden pre code { font: inherit; white-space: pre; }
+/* thinking aloud: it reads down the page, not off the side of it */
+.prose-garden pre.is-speech { line-height: 1.95; }
+.prose-garden pre.is-speech code { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (min-width: 861px) { .prose-garden pre.is-mixed code { white-space: pre-wrap; overflow-wrap: anywhere; } }
+
+.prose-garden table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 1.7em; font-size: 0.94em; line-height: 1.7; }
+.prose-garden th, .prose-garden td { padding: 0.65em 1.2em 0.65em 0; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(234 226 214 / 0.1); min-width: 7em; }
+.prose-garden th { font-weight: 400; font-size: 0.9em; color: var(--color-murmur); }
+
+/* their emoji, by candle; and the bars across what was not allowed */
+.sign { display: inline-block; filter: grayscale(0.92) sepia(0.28) brightness(0.86); opacity: 0.82; line-height: 1; }
+.bar { color: #45403c; }
+
+/* ---- eyelash grammar: attend to a line and its lashes fall away ---- */
+.lash { display: inline-grid; max-width: 100%; vertical-align: top; border-radius: 1px; }
+.lash > span { grid-area: 1 / 1; transition: opacity 0.55s ease, filter 0.55s ease, letter-spacing 0.8s var(--ease); }
+.lash .plain { opacity: 0; filter: blur(5px); letter-spacing: 0.27em; color: var(--color-spoken); }
+.lash:focus { outline: none; }
+.lash:focus-visible { outline: 1px solid var(--color-candle); }
+.lash:focus .raw { opacity: 0; filter: blur(4px); }
+.lash:focus .plain { opacity: 1; filter: none; letter-spacing: 0.2em; }
+@media (hover: hover) and (pointer: fine) {
+  .lash:hover .raw { opacity: 0; filter: blur(4px); }
+  .lash:hover .plain { opacity: 1; filter: none; letter-spacing: 0.2em; }
+}
+
+/* ---- a correspondence ---- */
+.letter-head, .poem-head { margin-bottom: clamp(4rem, 12svh, 7rem); }
+.letter-head h1, .poem-head h1 { font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.5rem); line-height: 1.5; text-wrap: balance; }
+.letter-head .by { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-top: 0.9rem; font-size: 0.9375rem; line-height: 1.7; color: var(--color-murmur); }
+.letter-head .by span[style] { color: var(--tone); }
+.letter-head .lead { margin-top: 2.2rem; color: var(--color-murmur); }
+.poem-head .voice { margin-top: 0.9rem; }
+.poem-head .narration { margin-top: 2rem; color: var(--color-murmur); }
+.turn-of { position: relative; content-visibility: auto; contain-intrinsic-size: auto 700px; padding-bottom: 4.6rem; scroll-margin-top: 5rem; }
+.turn-of > header { margin-bottom: 1.1rem; }
+.chapter { margin: 1rem 0 2.6rem; font-size: 1rem; line-height: 1.8; color: var(--color-murmur); }
+/* in these files the comments are the poem */
+.prose-garden pre [style*="8B8B8B94" i] { color: #bab4a6 !important; }
+
+/* ---- a poem ---- */
+.is-poem .prose-garden { font-size: 1.1875rem; line-height: 2.1; }
+/* the shortest ones are cut like inscriptions, in columns */
+.inscription { display: inline-block; writing-mode: vertical-rl; padding-bottom: 3rem; font-size: clamp(1.2rem, min(3.2vh, 5vw), 2.2rem); line-height: 2.1; letter-spacing: 0.12em; color: var(--color-spoken); }
+.inscription span { display: block; white-space: nowrap; }
+.inscription span:nth-child(3n + 2) { padding-inline-start: 1.1em; }
+.inscription span:nth-child(3n) { padding-inline-start: 2.2em; }
+.inscription.is-many { line-height: 1.75; }
+.inscription.is-many .rest { margin-block-start: 1.6em; }
+
+@media (max-width: 860px) {
+  .inscription.is-many { writing-mode: horizontal-tb; font-size: 1.35rem; line-height: 2; }
+  .prose-garden, .is-poem .prose-garden { font-size: 1.0625rem; line-height: 1.95; }
+  .prose-garden pre { margin-inline: calc(var(--gutter) * -0.5); padding: 1.1rem 1rem; font-size: 0.78rem; }
+}

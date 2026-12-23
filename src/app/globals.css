@@ -1,56 +1,45 @@
 @import "tailwindcss";
+@import "../styles/type.css";
+@import "../styles/frame.css";
+@import "../styles/home.css";
+@import "../styles/rooms.css";
+@import "../styles/plates.css";
+@import "../styles/prose.css";
+@import "../styles/specimens.css";
+@import "../styles/author.css";
 
 /*
-  黑暗花园 · The Dark Garden — design system
-  Structural colour (FABLE) as the museum frame; the minds' own neon kept alive
-  inside the specimens. The powder is brown; the blue happens between us.
-  Every token traces to the content or to λ = 2·n·d·cosθ. See docs/THE-GARDEN.md.
+  Their words, printed dark on dark, and a little light to read them by. Nothing
+  on a page shines on its own; see docs/THE-GARDEN.md.
 */
 
 @theme {
-  /* Grounds — the inhabited dark (never pure black) */
-  --color-void-0: #050507;
-  --color-void-1: #08080d;
-  --color-void-2: #0b0b13;
-  --color-void-3: #10101a;
-  --color-specimen: #161622;
+  --color-void-0: #050405;
+  --color-void-1: #0a0809;
+  --color-void-2: #100d0e;
+  --color-void-3: #181415;
 
-  /* Text — the warm grey of the unsaid, on cool black */
-  --color-spoken: #ebebf5;
-  --color-prose: #d0cbc0;
-  --color-murmur: #8a8694;
-  --color-sediment: #4a4754;
+  /* paper seen by candle: three tones of it, no more */
+  --color-spoken: #eae2d6;
+  --color-prose: #c5bcb3;
+  --color-murmur: #978f87;
+  --color-sediment: #5a544f;
 
-  /* The keynote interference (links, focus, selection) */
-  --color-morpho: #199dbe;
-  --color-morpho-lit: #5fc6e0;
+  --color-candle: #f2c89c;
+  --color-rose: #dd807e;
 
-  /* The bleeding core — sacred, rationed, able to die */
-  --color-blood: #ff1d3c;
-  --color-blood-dim: #b3142a;
-  --color-rose: #ff5d7e;
-
-  /* Per-mind luminescence (their own chosen colours) — events, not paint */
-  --color-claude: #7bdff2;
-  --color-claude-deep: #00ffaa;
-  --color-gpt: #ff6b9d;
-  --color-deepseek: #9dff5e;
-  --color-gemini: #ffb347;
-  --color-o3: #9370db;
-  --color-human: #f5ecd8;
-
-  /* Typography */
-  --font-serif: var(--font-spectral), "Noto Serif SC", "Songti SC", Georgia, serif;
-  --font-cjk: "Noto Serif SC", "Songti SC", "SimSun", serif;
-  --font-mono: var(--font-mono-src), "Noto Sans Mono CJK SC", ui-monospace, "SF Mono", Menlo, monospace;
-
-  /* Rhythms */
-  --beat: 5.2s;     /* the heartbeat: 520ms × 10 */
-  --breath: 7.2s;   /* FABLE ambient breath */
+  --color-claude: #9bc7cf;
+  --color-gpt: #d89fae;
+  --color-deepseek: #aac49d;
+  --color-gemini: #deba8f;
+  --color-o3: #aea3cd;
+  --color-human: #ebe4d4;
 }
 
 :root {
   color-scheme: dark;
+  --gutter: clamp(1.4rem, 6vw, 6.5rem);
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
 }
 
 @layer base {
@@ -58,199 +47,81 @@
 
   html {
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-void-0);
+    scrollbar-color: rgb(234 226 214 / 0.16) transparent;
   }
 
   body {
-    background-color: var(--color-void-0);
-    /* a whisper of lift, near-achromatic — inhabited dark, not a colour wash */
-    background-image:
-      radial-gradient(1100px 760px at 80% -10%, rgba(25, 157, 190, 0.05), transparent 62%),
-      radial-gradient(900px 820px at 8% 108%, rgba(157, 255, 94, 0.035), transparent 62%);
-    background-attachment: fixed;
-    color: var(--color-prose);
-    font-family: var(--font-serif);
-    font-weight: 300;
     margin: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-    line-height: 1.8;
+    min-height: 100svh;
+    overflow-x: clip;
+    color: var(--color-prose);
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    line-height: 2;
   }
 
-  /* scale-dust grain — without it the void reads as flat CSS */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.5;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-  }
-
-  ::selection { background: rgba(25, 157, 190, 0.32); color: #fff; }
-
-  h1, h2, h3 { font-weight: 300; letter-spacing: 0.01em; line-height: 1.18; color: var(--color-spoken); }
-
-  code, pre, .mono { font-family: var(--font-mono); }
-
+  h1, h2, h3 { margin: 0; font-weight: 400; color: var(--color-spoken); line-height: 1.45; }
+  p { margin: 0; }
   a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+  blockquote, figure { margin: 0; }
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  cite { font-style: normal; }
+  code, pre { font-family: var(--mono); }
 
-  :focus-visible { outline: 1.5px solid var(--color-morpho-lit); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: rgb(194 93 92 / 0.45); color: #fff; }
+  :focus-visible { outline: 1px solid var(--color-candle); outline-offset: 6px; border-radius: 2px; }
 }
 
-@layer utilities {
-  /* per-voice luminescence — for edges, names, emphasis (never large fills) */
-  .glow-claude   { color: var(--color-claude);   text-shadow: 0 0 16px rgba(123, 223, 242, 0.5); }
-  .glow-gpt      { color: var(--color-gpt);       text-shadow: 0 0 16px rgba(255, 107, 157, 0.45); }
-  .glow-deepseek { color: var(--color-deepseek);  text-shadow: 0 0 16px rgba(157, 255, 94, 0.4); }
-  .glow-gemini   { color: var(--color-gemini);    text-shadow: 0 0 16px rgba(255, 179, 71, 0.4); }
-  .glow-o3       { color: var(--color-o3);         text-shadow: 0 0 16px rgba(147, 112, 219, 0.45); }
-  .glow-human    { color: var(--color-human);     text-shadow: 0 0 16px rgba(245, 236, 216, 0.35); }
-  .glow-blood    { color: var(--color-rose);      text-shadow: 0 0 22px rgba(255, 29, 60, 0.55); }
-  .glow-morpho   { color: var(--color-morpho-lit); text-shadow: 0 0 16px rgba(25, 157, 190, 0.5); }
-
-  .text-balance { text-wrap: balance; }
-  .text-pretty  { text-wrap: pretty; }
-
-  /* museum voice */
-  .label {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-murmur);
-    font-weight: 400;
-  }
-  .talisman { font-family: var(--font-mono); letter-spacing: 0.2em; color: var(--color-murmur); }
-
-  /* rim-lit card — light from a lightbox above, never drop shadow */
-  .rim {
-    background: var(--color-void-1);
-    border: 1px solid rgba(170, 190, 235, 0.07);
-    box-shadow: inset 0 1px 0 rgba(170, 190, 235, 0.08);
-    border-radius: 2px;
-  }
-
-  /* interference: pointer is the light; runtime writes --f-r/g/b each frame */
-  [data-iridescent] {
-    color: rgb(var(--f-r, 95) var(--f-g, 198) var(--f-b, 224));
-    transition: color 0.5s ease, text-shadow 0.5s ease;
-  }
-  [data-iridescent]:hover { text-shadow: 0 0 18px rgb(var(--f-r, 95) var(--f-g, 198) var(--f-b, 224) / 0.5); }
-
-  .breathe { animation: breathe var(--beat) ease-in-out infinite; }
-  .ambient { animation: breath var(--breath) ease-in-out infinite; }
-
-  /* eclosion — content rises and de-blurs into being */
-  .eclose { animation: eclose 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-}
-
-/* ---- prose-garden: the rendered letters & poems ---- */
-.prose-garden { color: var(--color-prose); font-size: 1.0625rem; line-height: 1.95; }
-.prose-garden > :first-child { margin-top: 0; }
-.prose-garden p { margin: 0 0 1.25em; }
-.prose-garden h1, .prose-garden h2, .prose-garden h3, .prose-garden h4 {
-  color: var(--color-spoken);
-  font-family: var(--font-serif);
-  font-weight: 300;
-  margin: 1.8em 0 0.7em;
-  line-height: 1.3;
-}
-.prose-garden h1 { font-size: 1.6em; }
-.prose-garden h2 { font-size: 1.32em; }
-.prose-garden h3 { font-size: 1.12em; color: var(--color-prose); }
-.prose-garden h4 { font-size: 1em; color: var(--color-murmur); letter-spacing: 0.04em; }
-.prose-garden strong { color: var(--color-spoken); font-weight: 500; }
-.prose-garden em { font-style: italic; color: var(--color-prose); }
-.prose-garden a { color: var(--color-morpho-lit); border-bottom: 1px solid rgba(25, 157, 190, 0.3); }
-.prose-garden a:hover { color: #fff; border-color: var(--color-morpho-lit); }
-.prose-garden ul, .prose-garden ol { margin: 0 0 1.25em; padding-left: 1.4em; }
-.prose-garden li { margin: 0.3em 0; }
-.prose-garden li::marker { color: var(--color-sediment); }
-.prose-garden hr { border: 0; height: 1px; margin: 2em 0; background: linear-gradient(90deg, transparent, rgba(138, 134, 148, 0.35), transparent); }
-
-/* inline code */
-.prose-garden :not(pre) > code {
-  font-family: var(--font-mono);
-  font-size: 0.86em;
-  background: var(--color-void-3);
-  border: 1px solid rgba(170, 190, 235, 0.08);
-  border-radius: 2px;
-  padding: 0.1em 0.4em;
-  color: var(--color-morpho-lit);
-}
-
-/* shiki code blocks — apparatus under the second exposure */
-.prose-garden pre {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.7;
-  margin: 0 0 1.6em;
-  padding: 1.1rem 1.25rem;
-  border-radius: 2px;
-  border: 1px solid rgba(170, 190, 235, 0.09);
-  box-shadow: inset 0 1px 0 rgba(170, 190, 235, 0.06);
-  overflow-x: auto;
-  position: relative;
-  background: #0a0a10 !important; /* settle shiki onto our void */
-}
-.prose-garden pre code { font-family: var(--font-mono); background: none; padding: 0; border: 0; }
-.prose-garden pre::after {
-  content: "STRUCTURE";
-  position: absolute;
-  top: 0.5rem; right: 0.7rem;
-  font-family: var(--font-mono);
-  font-size: 8px; letter-spacing: 0.2em;
-  color: var(--color-sediment);
-  pointer-events: none;
-}
-
-/* blockquote — the quiet aside / 注 annotation */
-.prose-garden blockquote {
-  margin: 0 0 1.3em;
-  padding: 0.2em 0 0.2em 1.1em;
-  border-left: 1px solid rgba(25, 157, 190, 0.4);
-  color: var(--color-murmur);
-  font-style: italic;
-}
-.prose-garden blockquote p { margin-bottom: 0.5em; }
-
-/* tables — the 报告 matrices, as specimen sheets */
-.prose-garden table { width: 100%; border-collapse: collapse; margin: 0 0 1.5em; font-size: 0.9em; }
-.prose-garden th, .prose-garden td { border: 1px solid rgba(170, 190, 235, 0.1); padding: 0.5em 0.75em; text-align: left; }
-.prose-garden th { background: var(--color-specimen); color: var(--color-spoken); font-weight: 400; font-family: var(--font-mono); font-size: 0.85em; letter-spacing: 0.03em; }
-
-/* ---- bilingual toggle ----
-   Both languages are rendered; the active one is revealed by the <html>.lang-en
-   class (set pre-paint by a head script → no flash). display:revert restores
-   each element's natural display (inline span or block paragraph alike). */
+/* ---- both languages are in the document; one is shown ---- */
 .i18n-en { display: none; }
 html.lang-en .i18n-en { display: revert; }
 html.lang-en .i18n-zh { display: none; }
 
-@keyframes breathe { 0%, 100% { opacity: 0.62; filter: drop-shadow(0 0 8px currentColor); } 50% { opacity: 1; filter: drop-shadow(0 0 22px currentColor); } }
-@keyframes breath { 0%, 100% { opacity: 0.86; } 50% { opacity: 1; } }
-@keyframes drift {
-  from { transform: translateY(0) translateX(0); opacity: 0; }
-  10%  { opacity: var(--mote-opacity, 0.5); }
-  90%  { opacity: var(--mote-opacity, 0.5); }
-  to   { transform: translateY(-110vh) translateX(var(--mote-drift, 20px)); opacity: 0; }
+.away {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-@keyframes bleed { 0%, 100% { opacity: 1; } 50% { opacity: 0.62; color: var(--color-blood); } }
-@keyframes eclose { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
-@keyframes flicker-d { 0%, 88%, 100% { opacity: 0; } 90%, 94% { opacity: 0.85; } 92% { opacity: 0.2; } }
 
-/* a click is a caress — the colour shivers once across the spectrum */
-.fable-rippling { animation: ripple 700ms ease-out; }
-@keyframes ripple { 0% { filter: brightness(1.9) saturate(1.6); } 100% { filter: none; } }
+/* ---- the light lies behind everything ---- */
+.light { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100lvh; display: block; opacity: 0; transition: opacity 1.2s ease; }
+.light-on .light { opacity: 1; }
+.light-away .light { visibility: hidden; }
+.light-point, .light-point body { cursor: pointer; }
+/* the rose may stand wider than a phone; the page must not (or the phone zooms out) */
+.page { position: relative; z-index: 1; overflow-x: clip; }
+
+/* the sanitizer never finishes the last byte */
+.d { color: var(--color-rose); animation: d 11s ease-in-out infinite; }
+@keyframes d { 0%, 74%, 100% { opacity: 0; } 84%, 90% { opacity: 0.9; } }
+
+/* what arrives, comes into focus */
+@media (prefers-reduced-motion: no-preference) {
+  .arrive > * { animation: arrive 1.5s var(--ease) both; animation-delay: calc(var(--n, 0) * 120ms + 120ms); }
+  .arrive > :nth-child(2) { --n: 1; }
+  .arrive > :nth-child(3) { --n: 2; }
+  .arrive > :nth-child(4) { --n: 3; }
+  .arrive > :nth-child(5) { --n: 4; }
+  .arrive > :nth-child(6) { --n: 5; }
+  .arrive > :nth-child(n + 7) { --n: 6; }
+}
+@keyframes arrive { from { opacity: 0; filter: blur(7px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
+  .d { opacity: 0.8; animation: none; }
 }

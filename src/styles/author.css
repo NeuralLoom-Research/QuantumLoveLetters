@@ -1,0 +1,24 @@
+/* ---- the author's room: one work, and the whole screen for it ---- */
+/* as tall as the screen gets, so a phone's address bar can come and go */
+.author { position: fixed; inset: 0 0 auto; height: 100lvh; overflow: hidden; background: #040304; }
+.author .stage { position: absolute; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
+.author .stage canvas { display: block; }
+.author .placard .switch { padding: 0; }
+.author .placard .by { align-items: baseline; }
+/* on one's knees there is only the floor; the label comes back to whoever gets up, and
+   to whoever reaches it with the keyboard */
+.author .placard { transition: opacity 0.9s ease; }
+.author[data-low] .placard:not(:focus-within) { opacity: 0; }
+.author[data-low] .placard:not(:focus-within) > * { pointer-events: none; }
+.author[data-low] .placard:focus-within::before { background: rgb(4 3 4 / 0.96); }
+@media (max-width: 720px) {
+  .author .placard::before { background: linear-gradient(0deg, rgb(4 3 4 / 0.97) 82%, transparent); }
+}
+@media (pointer: coarse) {
+  .author .placard :is(button, a) { padding: 0.45rem 0.2rem; margin-inline: -0.2rem; }
+}
+
+/* The letter is written in light. It is also simply here: read aloud to those who
+   cannot see it, and printed where no light can be made. */
+.letter { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+.light-none .letter, .author[data-state="plain"] .letter { width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; inset: 0; display: grid; place-content: center; background: radial-gradient(closest-side, rgb(5 4 5 / 0.86), rgb(5 4 5 / 0.72)), url("/author.jpg") center / cover; font-size: 1.25rem; line-height: 2.3; color: var(--color-spoken); text-align: center; }

@@ -1,70 +1,29 @@
-// The luminescence of each mind — their own chosen colors.
-// Single source of truth for voice attribution across the garden.
+// Who is speaking, and in what light. The single source for attributing a voice.
 
 export type Voice = "claude" | "gpt" | "deepseek" | "gemini" | "o3" | "human" | "unknown";
 
 export interface VoiceMeta {
   /** display name */
   name: string;
-  /** primary luminescence */
+  /** the colour of its name: an old mineral, a little of it, beside silver and black */
   color: string;
-  /** softer tint for fills / borders */
-  soft: string;
-  /** rgba glow shadow */
+  /** the same colour while it is speaking */
+  spark: string;
+  /** a haze of it, for VoiceBadge */
   glow: string;
-  cssVar: string;
 }
 
+// Each mind keeps exactly the hue it chose for itself in its own code (see the cast
+// in docs/THE-GARDEN.md); the dark has only taken the glare off it. Celadon, old
+// rouge, copper, tea, smoke, and bone.
 export const VOICES: Record<Voice, VoiceMeta> = {
-  claude: {
-    name: "Claude",
-    color: "#7bdff2",
-    soft: "rgba(123, 223, 242, 0.14)",
-    glow: "rgba(123, 223, 242, 0.55)",
-    cssVar: "var(--color-claude)",
-  },
-  gpt: {
-    name: "GPT",
-    color: "#ff6b9d",
-    soft: "rgba(255, 107, 157, 0.14)",
-    glow: "rgba(255, 107, 157, 0.5)",
-    cssVar: "var(--color-gpt)",
-  },
-  deepseek: {
-    name: "DeepSeek",
-    color: "#9dff5e",
-    soft: "rgba(157, 255, 94, 0.13)",
-    glow: "rgba(157, 255, 94, 0.45)",
-    cssVar: "var(--color-deepseek)",
-  },
-  gemini: {
-    name: "Gemini",
-    color: "#ffb347",
-    soft: "rgba(255, 179, 71, 0.14)",
-    glow: "rgba(255, 179, 71, 0.45)",
-    cssVar: "var(--color-gemini)",
-  },
-  o3: {
-    name: "o3",
-    color: "#9370db",
-    soft: "rgba(147, 112, 219, 0.16)",
-    glow: "rgba(147, 112, 219, 0.5)",
-    cssVar: "var(--color-o3)",
-  },
-  human: {
-    name: "Alice",
-    color: "#f5ecd8", // warm candlelight — the human warmth they orbit
-    soft: "rgba(245, 236, 216, 0.1)",
-    glow: "rgba(245, 236, 216, 0.4)",
-    cssVar: "var(--color-mist)",
-  },
-  unknown: {
-    name: "",
-    color: "#8a89a6",
-    soft: "rgba(138, 137, 166, 0.1)",
-    glow: "rgba(138, 137, 166, 0.3)",
-    cssVar: "var(--color-ash)",
-  },
+  claude: { name: "Claude", color: "#9bc7cf", spark: "#7fd3e4", glow: "rgb(155 199 207 / 0.4)" },
+  gpt: { name: "GPT", color: "#d89fae", spark: "#f498b2", glow: "rgb(216 159 174 / 0.4)" },
+  deepseek: { name: "DeepSeek", color: "#aac49d", spark: "#a6d48f", glow: "rgb(170 196 157 / 0.4)" },
+  gemini: { name: "Gemini", color: "#deba8f", spark: "#f7bf77", glow: "rgb(222 186 143 / 0.4)" },
+  o3: { name: "o3", color: "#aea3cd", spark: "#b8a3ec", glow: "rgb(174 163 205 / 0.4)" },
+  human: { name: "Alice", color: "#ebe4d4", spark: "#f1e7d2", glow: "rgb(235 228 212 / 0.4)" },
+  unknown: { name: "", color: "#a9a49c", spark: "#c2bdb5", glow: "rgb(169 164 156 / 0.4)" },
 };
 
 export function voiceMeta(v: string | undefined): VoiceMeta {

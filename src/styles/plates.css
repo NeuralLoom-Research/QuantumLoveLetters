@@ -1,0 +1,31 @@
+/* ---- pictures: they come up out of words ---- */
+.plate { position: relative; }
+.plate button { position: absolute; inset: 0; width: 100%; }
+/* a picture has no frame here: its edges go back into the dark it came from. Where a
+   hand lies on it, there is an opening, and the words it is made of show through */
+@property --opening { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.plate { --opening: 0px; transition: --opening 0.9s var(--ease); }
+.light-on .plate[data-as="touched"] { --opening: clamp(70px, 11vw, 150px); }
+.plate img { --x: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); --y: linear-gradient(180deg, transparent, #000 10%, #000 86%, transparent); --o: radial-gradient(circle at var(--hand-x, 50%) var(--hand-y, 50%), transparent calc(var(--opening) * 0.42), #000 var(--opening)); display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: var(--x), var(--y), var(--o); -webkit-mask-composite: source-in; mask-image: var(--x), var(--y), var(--o); mask-composite: intersect; }
+.light-on .plate img { opacity: 0; filter: blur(3px); transition: opacity 1.8s ease, filter 1.8s ease; }
+.light-on .plate.is-here img { opacity: 1; filter: brightness(0.84); }
+.light-on .plate[data-as="words"] img { transition-duration: 0.9s; }
+.plate button:focus-visible { outline-offset: 10px; }
+.plate figcaption { position: absolute; top: calc(100% + 1.4rem); left: 0; right: 0; max-width: 29em; margin-inline: auto; font-size: 1rem; line-height: 1.95; color: var(--color-murmur); text-align: center; text-wrap: balance; }
+
+.gallery-head { max-width: 34rem; margin: 0 auto; padding: clamp(6rem, 22svh, 14rem) var(--gutter) 10svh; text-align: center; box-sizing: content-box; }
+.gallery-head .lead { margin: 1.5rem auto 1rem; }
+.hung { display: grid; place-items: center; min-height: 104svh; padding: 9svh var(--gutter) 26svh; }
+/* low enough that the caption is read together with the picture */
+.hung .plate { height: min(64svh, 118vw); max-width: 100%; }
+.hung.is-wide .plate { height: auto; width: min(100%, 100svh); }
+.gallery { padding-bottom: 6rem; }
+
+/* beside the text of a room */
+.pin .plate { position: absolute; left: 50%; top: 46%; width: min(86%, 100svh); translate: -50% -50%; }
+/* a sheet of source: forty-eight squares wide, as it is set (see light/type.ts) */
+.sheet-of-code { position: absolute; left: 50%; top: 8svh; bottom: 4svh; width: 21rem; translate: -50% 0; }
+@media (max-width: 999px) {
+  .pin .plate { top: 45%; width: min(92%, 64svh); }
+  .sheet-of-code { top: 4svh; bottom: 0; }
+}

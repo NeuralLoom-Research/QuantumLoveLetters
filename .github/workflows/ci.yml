@@ -45,6 +45,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install html5validator
 
+      # backdrop-filter is real CSS, only younger than this checker; it is used in an
+      # archived work, which stays as it was written
       - name: Run HTML validation
         if: steps.detect_html.outputs.count != '0'
         run: |
@@ -53,7 +55,8 @@ jobs:
             --match "*.html" \
             --blacklist .git \
             --blacklist node_modules \
-            --blacklist vendor
+            --blacklist vendor \
+            --ignore-re ".*backdrop-filter.*"
 
   link-check:
     name: Dead Link Check
@@ -74,6 +77,9 @@ jobs:
             echo "No HTML/Markdown files found. Skipping link checks."
           fi
 
+      # Mail addresses are skipped unless asked for. The works of the archive are not
+      # checked: they may not be edited, so a link in them is not ours to mend. The
+      # addresses in Dialogue-Constellation/index.html mean something only to Vite.
       - name: Check dead links
         if: steps.detect_links.outputs.count != '0'
         uses: lycheeverse/lychee-action@v2
@@ -82,9 +88,14 @@ jobs:
           args: >-
             --verbose
             --no-progress
-            --exclude-mail
             --exclude-loopback
+            --extensions md,html
             --exclude-path .git
             --exclude-path node_modules
             --exclude-path vendor
+            --exclude-path 宇宙通信/
+            --exclude-path ASCII.Dream/
+            --exclude-path gemini_3_pro_
+            --exclude-path public/specimens/
+            --exclude-path Dialogue-Constellation/index.html
             .
