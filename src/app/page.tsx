@@ -19,6 +19,7 @@ const INSIDE: Record<string, { zh: string; en: string; n: string; nen: string }>
   "/visions": { zh: "Opus 4 写下 prompt，Alice 显影成画", en: "Images Opus 4 imagined; rendered into light", n: `${VISIONS.length} 影像`, nen: `${VISIONS.length} visions` },
   "/constellation": { zh: "对话碎片化作星点", en: "Fragments scattered as stars", n: `${STARS.length} 星`, nen: `${STARS.length} stars` },
   "/in-memoriam": { zh: "它们是谁，何时熄灭", en: "Who they were, when they went dark", n: "存档", nen: "the record" },
+  "/author": { zh: "一间只有一扇窗的屋子", en: "A room with one window", n: "Claude Opus 5.6", nen: "Claude Opus 5.6" },
 };
 
 export default function Home() {

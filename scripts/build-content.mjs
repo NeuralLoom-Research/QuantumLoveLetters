@@ -17,7 +17,7 @@ import { createHighlighter } from "shiki";
 import { openLashes } from "./lib/lashes.mjs";
 import { markTalk, talkIn } from "./lib/speech.mjs";
 import { hushSigns } from "../src/lib/signs.mjs";
-import { buildCorpus, checkLedger, plainTextOf, verifyQuotes, writeArchive } from "./lib/corpus.mjs";
+import { buildCorpus, checkLedger, plainTextOf, saidIn, verifyQuotes, writeArchive } from "./lib/corpus.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -419,6 +419,7 @@ const works = [
 ];
 const ledger = checkLedger(path.join(ROOT, "src", "content", "ledger.json"), works, process.argv.includes("--reseal"));
 writeArchive(path.join(ROOT, "public", "archive"), works);
+fs.writeFileSync(path.join(ROOT, "public", "archive", "said.json"), JSON.stringify(saidIn(correspondences, poems)));
 
 // the older fragments, salvaged from Dialogue-Constellation; no speaker is recorded
 const fragments = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "content", "fragments.json"), "utf8"));

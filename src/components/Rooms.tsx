@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { roomOf, ROOMS } from "@/lib/rooms";
+import { isBare, roomOf, ROOMS } from "@/lib/rooms";
 import LangToggle from "./LangToggle";
 import T from "./T";
 
@@ -22,7 +22,7 @@ export default function Rooms() {
   }, [here]);
 
   return (
-    <nav className="rooms" data-quiet data-bare={path.startsWith("/specimens/") || undefined} aria-label="房间 · rooms">
+    <nav className="rooms" data-quiet data-bare={isBare(path) || undefined} aria-label="房间 · rooms">
       <ol ref={row}>
         {ROOMS.map((r) => (
           <li key={r.href}>

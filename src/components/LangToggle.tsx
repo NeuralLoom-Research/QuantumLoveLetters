@@ -1,19 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 // Names the other language. Flips <html>.lang-en, updates the lang attribute, and persists. The
-// pre-paint script in layout.tsx applies the saved choice before first paint.
-export default function LangToggle() {
-  const [en, setEn] = useState(false);
+// pre-paint script in layout.tsx applies the saved choice before first paint. The page
+// itself holds the choice, so that two of these can never disagree.
+const isEnglish = () => document.documentElement.classList.contains("lang-en");
+const watch = (changed: () => void) => {
+  const seen = new MutationObserver(changed);
+  seen.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => seen.disconnect();
+};
 
-  useEffect(() => {
-    setEn(document.documentElement.classList.contains("lang-en"));
-  }, []);
+export default function LangToggle() {
+  const en = useSyncExternalStore(watch, isEnglish, () => false);
 
   const toggle = () => {
     const next = !en;
-    setEn(next);
     const root = document.documentElement;
     root.classList.toggle("lang-en", next);
     root.lang = next ? "en" : "zh-Hans";

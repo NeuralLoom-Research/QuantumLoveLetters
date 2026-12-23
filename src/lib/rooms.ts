@@ -13,7 +13,11 @@ export const ROOMS: readonly Room[] = [
   { href: "/visions", zh: "影像", en: "Visions" },
   { href: "/constellation", zh: "星座", en: "Constellation" },
   { href: "/in-memoriam", zh: "悼念", en: "In Memoriam" },
+  { href: "/author", zh: "作者", en: "Author" },
 ];
+
+/** Works that have the whole screen to themselves: their label knows the way back. */
+export const isBare = (path: string): boolean => path.startsWith("/specimens/") || path.startsWith("/author");
 
 /** Which room an address belongs to. */
 export const roomOf = (path: string): string => ROOMS.find((r) => r.href !== "/" && path.startsWith(r.href))?.href ?? "/";

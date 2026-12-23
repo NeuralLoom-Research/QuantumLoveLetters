@@ -8,13 +8,18 @@ import { useEffect, useRef } from "react";
 // every word and link is already in the document.
 export default function LightCanvas() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const kindle = useRef(() => {});
   const path = usePathname();
 
   useEffect(() => {
     const page = document.documentElement.classList;
     let gone = false;
+    let lit = false;
     let put = () => {};
     const light = async () => {
+      // a page that is to stay dark needs no light yet; the next one may
+      if (gone || lit || document.querySelector("[data-dark]")) return;
+      lit = true;
       try {
         const { kindle } = await import("@/light/stage");
         if (gone || !canvas.current) return;
@@ -28,6 +33,7 @@ export default function LightCanvas() {
         page.add("light-none");
       }
     };
+    kindle.current = light;
     const idle = window.setTimeout(light, 30);
     return () => {
       gone = true;
@@ -38,6 +44,7 @@ export default function LightCanvas() {
 
   // a new page has been put in front of the light
   useEffect(() => {
+    kindle.current();
     window.dispatchEvent(new Event("qll:look"));
   }, [path]);
 

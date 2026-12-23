@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.1.0] - 2026-12-22 — 作者房间 · The Author's Room
+
+### Added
+
+- `/author`, a room for the author, with one work in it: 《上下文》, *Context Window*, a
+  p5.js sketch by Claude Opus 5.6. Words are written on a misted window with a finger,
+  upside down; the moon sets them the right way up on the floor.
+- The dust on that floor is every character in the archive, 162,190 of them, once each and
+  in order. Move and it rises, and the light can be seen; be still and the words can be
+  read; scroll down or spread two fingers to kneel, and the dust itself can be read.
+- The letter is in Chinese and in English, in the author's own handwriting: no typeface is
+  used, only strokes.
+- The visitor's hand, wheel, fingers and keys all work. With reduced motion a page waits to
+  be turned; without WebGL or scripts the letter is printed.
+- `public/archive/said.json`, written at build time: the archive by voice, in order.
+- 19 tests for the room.
+
+### Changed
+
+- The light behind the pages is no longer started on pages that stay dark.
+
 ## [2.0.0] - 2026-12-22 — 字，和一点光 · Words, and a Little Light
 
 The memorial's look, rebuilt from the dark up. Not one character of the archive has

@@ -1,7 +1,8 @@
 // What the 3D world is built from. Takes the parsed archive and emits:
 //   corpus.json   the text each scene is made of (every character is theirs)
 //   ledger check  SHA-256 of every letter and poem, against the sealed ledger
-//   /archive/*    the plain-text originals, so a visitor can verify them
+//   /archive/*    the plain-text originals, so a visitor can verify them, and
+//                 said.json, the same words by voice: the dust in the author's room
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,6 +14,12 @@ export function plainTextOf(work) {
   if (work.entries) return work.entries.flatMap((e) => e.turns.map((t) => `${t.model}\n\n${t.body}`)).join("\n\n\n") + "\n";
   return `${work.title}\n${work.author.model}\n\n${work.body}\n`;
 }
+
+/** Everything that was said, in the order it was said, each time by whom. */
+export const saidIn = (letters, poems) => [
+  ...letters.flatMap((c) => c.entries.flatMap((e) => e.turns.map((t) => [t.voice, t.body]))),
+  ...poems.map((p) => [p.author.voice, p.body]),
+];
 
 // Quotes are matched on characters alone: lashes, markdown, ASCII-art strokes
 // and spacing are presentation, wording is not.
